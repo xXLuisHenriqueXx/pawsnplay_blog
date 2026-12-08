@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Check, Heart, Minus, Plus, ShoppingCart } from "lucide-react";
 
 import Button from "../ui/Button";
+import LottieIcon from "../ui/LottieIcon";
 
 import { cn } from "@/lib/utils";
 import { formatNumber } from "@/utils/formatNumber";
@@ -16,6 +17,7 @@ const ProductCard = ({ data }: Props) => {
   const [count, setCount] = useState<number>(1);
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const [wishlisted, setWishlisted] = useState<boolean>(false);
+  const [heartTick, setHeartTick] = useState<number>(0);
   const [added, setAdded] = useState<boolean>(false);
   const cardRef = useRef<HTMLLIElement>(null);
 
@@ -73,7 +75,11 @@ const ProductCard = ({ data }: Props) => {
             size="icon"
             onClick={(e) => {
               e.stopPropagation();
-              setWishlisted((prev) => !prev);
+              setWishlisted((prev) => {
+                const next = !prev;
+                if (next) setHeartTick((t) => t + 1);
+                return next;
+              });
             }}
             aria-pressed={wishlisted}
             aria-label={
@@ -82,12 +88,18 @@ const ProductCard = ({ data }: Props) => {
                 : `Add ${data.name} to wishlist`
             }
           >
-            <Heart
-              className={cn(
-                "transition-[transform,color,fill] duration-250 ease-[cubic-bezier(0.22,1.4,0.36,1)] motion-reduce:transition-none",
-                wishlisted && "scale-115 fill-error text-error",
-              )}
-            />
+            {wishlisted ? (
+              <LottieIcon
+                name="adopt-heart"
+                className="size-6"
+                loadOnDemand
+                active={wishlisted}
+                playKey={heartTick}
+                fallback={<Heart className="size-4 fill-error text-error" />}
+              />
+            ) : (
+              <Heart className="size-4 transition-transform duration-200" />
+            )}
           </Button>
         </div>
 

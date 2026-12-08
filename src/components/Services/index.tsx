@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Heart } from "lucide-react";
 
 import Section from "../ui/Section";
 import Header from "../ui/Header";
 import Button from "../ui/Button";
+import LottieIcon from "../ui/LottieIcon";
 import ServiceCard from "./ServiceCard";
 
 import { SERVICES_CONTENT } from "@/static/data/ServicesContent";
@@ -138,11 +139,12 @@ const Services = () => {
   };
 
   const activeItem = items[activeIndex] ?? items[0];
+  const isAdoption = activeItem.name.toLowerCase() === "adoption";
 
   return (
     <div ref={sectionRef}>
       <Section id="services" aria-label="Services" className="max-w-7xl mx-auto">
-        <Header title={title} />
+        <Header title={title} animatedPaw />
 
         {/* Desktop Pinned Storytelling Stage (hidden on mobile and under prefers-reduced-motion) */}
         <div
@@ -210,9 +212,27 @@ const Services = () => {
                 variant="secondary"
                 className="group/svc px-6"
                 onClick={() => scrollToSection("contact")}
-                aria-label={`Book or learn more about ${activeItem.name}`}
+                aria-label={
+                  isAdoption
+                    ? "Start a pet adoption inquiry"
+                    : `Book or learn more about ${activeItem.name}`
+                }
               >
-                <span>Inquire about {activeItem.name}</span>
+                {isAdoption && (
+                  <LottieIcon
+                    name="adopt-heart"
+                    className="size-6 -ml-1"
+                    loadOnDemand
+                    active={isAdoption}
+                    playKey={isAdoption ? 1 : 0}
+                    fallback={<Heart className="size-4 fill-current" />}
+                  />
+                )}
+                <span>
+                  {isAdoption
+                    ? "Adopt a companion"
+                    : `Inquire about ${activeItem.name}`}
+                </span>
                 <ArrowRight
                   className="size-4 transition-transform duration-200 ease-out group-hover/svc:translate-x-1"
                   aria-hidden="true"

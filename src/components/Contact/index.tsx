@@ -9,6 +9,7 @@ import Card from "../ui/Card";
 import { Field, FieldError, FieldGroup, FieldLabel } from "../ui/Field";
 import Input from "../ui/Input";
 import Button from "../ui/Button";
+import LottieIcon from "../ui/LottieIcon";
 import { Textarea } from "../ui/TextArea";
 
 import { CONTACTS } from "@/static/data/Contacts";
@@ -99,8 +100,15 @@ const Contact = () => {
                 aria-live="polite"
                 className="flex flex-col items-center justify-center gap-4 py-12 text-center"
               >
-                <div className="flex size-14 items-center justify-center rounded-full bg-foreground text-background">
-                  <CheckCircle2 className="size-7" aria-hidden="true" />
+                <div className="flex size-16 items-center justify-center rounded-full bg-foreground/8 text-foreground">
+                  <LottieIcon
+                    name="tail-wag"
+                    className="size-12"
+                    loop
+                    loadOnDemand
+                    active={submitted}
+                    fallback={<CheckCircle2 className="size-7" aria-hidden="true" />}
+                  />
                 </div>
                 <div className="flex flex-col gap-1">
                   <h3 className="text-2xl font-semibold text-foreground">

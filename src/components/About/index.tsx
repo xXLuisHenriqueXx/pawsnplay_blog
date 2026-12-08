@@ -27,7 +27,7 @@ const About = () => {
   return (
     <div ref={sectionRef}>
       <Section id="about" aria-label="About Us" className="max-w-7xl mx-auto">
-        <Header title={title} />
+        <Header title={title} animatedPaw />
 
         <div className="flex flex-row gap-x-8 items-center">
           <article className="flex flex-1 flex-col gap-y-3 text-foreground-secondary leading-relaxed">
