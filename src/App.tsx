@@ -13,6 +13,7 @@ const Blog = lazy(() => import("./components/Blog"));
 const Team = lazy(() => import("./components/Team"));
 const FAQ = lazy(() => import("./components/FAQ"));
 const Contact = lazy(() => import("./components/Contact"));
+const Footer = lazy(() => import("./components/Footer"));
 
 function App() {
   useSmoothScroll();
@@ -63,11 +64,13 @@ function App() {
           <Contact />
         </Suspense>
       </main>
-      <footer className="w-full py-8 text-center text-xs text-background/60 bg-foreground">
-        <p>
-          &copy; {new Date().getFullYear()} Paws n' Play. All rights reserved.
-        </p>
-      </footer>
+      <Suspense
+        fallback={
+          <div className="min-h-80 w-full bg-foreground" aria-hidden="true" />
+        }
+      >
+        <Footer />
+      </Suspense>
     </>
   );
 }
