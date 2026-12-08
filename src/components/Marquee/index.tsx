@@ -9,15 +9,18 @@ const MARQUEE_ITEMS = [
   "Daily Pet Essentials",
 ];
 
-const MarqueeTrack = ({ hidden = false }: { hidden?: boolean }) => (
+// Two repeats per half guarantee each half exceeds ultrawide viewports (2560px+)
+const HALF_ITEMS = [...MARQUEE_ITEMS, ...MARQUEE_ITEMS];
+
+const MarqueeHalf = ({ hidden = false }: { hidden?: boolean }) => (
   <ul
     aria-hidden={hidden || undefined}
-    className="flex shrink-0 items-center gap-8 pr-8"
+    className="flex shrink-0 items-center"
   >
-    {MARQUEE_ITEMS.map((item) => (
+    {HALF_ITEMS.map((item, idx) => (
       <li
-        key={item}
-        className="flex shrink-0 items-center gap-8 text-sm font-medium tracking-tight text-background/85"
+        key={`${item}-${idx}`}
+        className="flex shrink-0 items-center gap-8 pr-8 text-sm font-medium tracking-tight text-background/85 whitespace-nowrap"
       >
         <span>{item}</span>
         <PawPrint
@@ -35,12 +38,27 @@ const Marquee = () => {
       aria-label="Our pet care pillars"
       className="group relative w-full overflow-hidden border-y border-background/10 bg-foreground py-4 select-none"
     >
-      <div className="flex w-max animate-marquee group-hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:flex-wrap motion-reduce:justify-center motion-reduce:gap-y-2 motion-reduce:px-6">
-        <MarqueeTrack />
-        <div className="motion-reduce:hidden">
-          <MarqueeTrack hidden />
-        </div>
+      {/* Animated seamless track (hidden under prefers-reduced-motion) */}
+      <div className="flex w-max animate-marquee will-change-transform group-hover:[animation-play-state:paused] motion-reduce:hidden">
+        <MarqueeHalf />
+        <MarqueeHalf hidden />
       </div>
+
+      {/* Static fallback for prefers-reduced-motion */}
+      <ul className="hidden motion-reduce:flex flex-wrap items-center justify-center gap-x-6 gap-y-2 px-6">
+        {MARQUEE_ITEMS.map((item) => (
+          <li
+            key={item}
+            className="flex items-center gap-2 text-sm font-medium tracking-tight text-background/85"
+          >
+            <PawPrint
+              className="size-3.5 fill-background/40 text-background/40 shrink-0"
+              aria-hidden="true"
+            />
+            <span>{item}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 };

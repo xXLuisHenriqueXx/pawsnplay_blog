@@ -91,11 +91,25 @@
 }
 
 .animate-marquee {
-  animation: marquee 28s linear infinite;
+  animation: marquee 36s linear infinite;
 }
 
 .animate-form-shake {
   animation: form-shake 0.36s ease-in-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  html.has-paw-cursor,
+  html.has-paw-cursor * {
+    cursor: none !important;
+  }
+
+  html.has-paw-cursor input,
+  html.has-paw-cursor textarea,
+  html.has-paw-cursor select,
+  html.has-paw-cursor [contenteditable="true"] {
+    cursor: text !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -17,59 +17,147 @@ const PawCursor = () => {
       if (cancelled || !cursorRef.current) return;
 
       const node = cursorRef.current;
-      gsap.set(node, { xPercent: -50, yPercent: -50, opacity: 0, scale: 0.7 });
+      const html = document.documentElement;
 
-      const xTo = gsap.quickTo(node, "x", { duration: 0.24, ease: "power3.out" });
-      const yTo = gsap.quickTo(node, "y", { duration: 0.24, ease: "power3.out" });
+      gsap.set(node, { xPercent: -50, yPercent: -50, opacity: 0, scale: 0.85 });
 
+      const xTo = gsap.quickTo(node, "x", {
+        duration: 0.09,
+        ease: "power3.out",
+      });
+      const yTo = gsap.quickTo(node, "y", {
+        duration: 0.09,
+        ease: "power3.out",
+      });
+
+      let visible = false;
       let isInteractive = false;
+      let isTextInput = false;
+
+      const showCursor = () => {
+        if (!visible) {
+          visible = true;
+          html.classList.add("has-paw-cursor");
+          gsap.to(node, {
+            opacity: 1,
+            scale: isInteractive ? 1.2 : 1,
+            duration: 0.16,
+            ease: MOTION.ease.out,
+            overwrite: "auto",
+          });
+        }
+      };
+
+      const hideCursor = (removeNativeOverride = false) => {
+        if (visible) {
+          visible = false;
+          gsap.to(node, {
+            opacity: 0,
+            scale: 0.7,
+            duration: 0.14,
+            overwrite: "auto",
+          });
+        }
+        if (removeNativeOverride) {
+          html.classList.remove("has-paw-cursor");
+        }
+      };
 
       const onMove = (e: PointerEvent) => {
-        if (prefersReducedMotion()) return;
-        xTo(e.clientX + 20);
-        yTo(e.clientY + 20);
+        if (e.pointerType !== "mouse" || prefersReducedMotion()) return;
+
+        xTo(e.clientX);
+        yTo(e.clientY);
 
         const target = e.target as HTMLElement | null;
-        const isInput = Boolean(target?.closest("input, textarea, select"));
+        const inputMatch = Boolean(
+          target?.closest("input, textarea, select, [contenteditable='true']"),
+        );
+
+        if (inputMatch) {
+          if (!isTextInput) {
+            isTextInput = true;
+            hideCursor(false);
+          }
+          return;
+        }
+
+        if (isTextInput) {
+          isTextInput = false;
+        }
+
+        showCursor();
+
         const interactive = Boolean(
-          !isInput &&
-            target?.closest("a, button, [role='button'], [data-cursor='paw']"),
+          target?.closest("a, button, [role='button'], [data-cursor='paw']"),
         );
 
         if (interactive !== isInteractive) {
           isInteractive = interactive;
           gsap.to(node, {
-            opacity: interactive ? 0.92 : 0,
-            scale: interactive ? 1 : 0.65,
-            rotation: interactive ? -12 : 0,
-            duration: 0.22,
+            scale: interactive ? 1.22 : 1,
+            rotation: interactive ? -14 : 0,
+            duration: 0.2,
             ease: interactive ? MOTION.ease.bouncy : MOTION.ease.out,
             overwrite: "auto",
           });
         }
       };
 
-      const onLeaveDoc = () => {
-        isInteractive = false;
+      const onDown = () => {
+        if (!visible) return;
         gsap.to(node, {
-          opacity: 0,
-          scale: 0.65,
-          duration: 0.18,
+          scale: 0.85,
+          duration: 0.1,
+          ease: MOTION.ease.out,
           overwrite: "auto",
         });
       };
 
+      const onUp = () => {
+        if (!visible) return;
+        gsap.to(node, {
+          scale: isInteractive ? 1.22 : 1,
+          duration: 0.22,
+          ease: MOTION.ease.bouncy,
+          overwrite: "auto",
+        });
+      };
+
+      const onLeaveDoc = () => {
+        isInteractive = false;
+        isTextInput = false;
+        hideCursor(true);
+      };
+
+      const mql = window.matchMedia(MOTION.media.reducedMotion);
+      const onMotionChange = () => {
+        if (mql.matches) {
+          hideCursor(true);
+        }
+      };
+
       window.addEventListener("pointermove", onMove, { passive: true });
+      window.addEventListener("pointerdown", onDown, { passive: true });
+      window.addEventListener("pointerup", onUp, { passive: true });
       document.addEventListener("pointerleave", onLeaveDoc);
+      window.addEventListener("blur", onLeaveDoc);
+      mql.addEventListener("change", onMotionChange);
 
       cleanup = () => {
+        html.classList.remove("has-paw-cursor");
         window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerdown", onDown);
+        window.removeEventListener("pointerup", onUp);
         document.removeEventListener("pointerleave", onLeaveDoc);
+        window.removeEventListener("blur", onLeaveDoc);
+        mql.removeEventListener("change", onMotionChange);
       };
     });
 
     return () => {
       cancelled = true;
+      document.documentElement.classList.remove("has-paw-cursor");
       cleanup?.();
     };
   }, []);
@@ -78,7 +166,7 @@ const PawCursor = () => {
     <div
       ref={cursorRef}
       aria-hidden="true"
-      className="pointer-events-none fixed top-0 left-0 z-100 hidden lg:flex size-6 items-center justify-center rounded-full bg-foreground/90 text-background shadow-sm opacity-0 will-change-transform motion-reduce:hidden"
+      className="pointer-events-none fixed top-0 left-0 z-100 hidden [@media(hover:hover)_and_(pointer:fine)]:flex size-7 items-center justify-center rounded-full bg-foreground/95 text-background ring-1 ring-background/40 shadow-md opacity-0 will-change-transform motion-reduce:hidden"
     >
       <PawPrint className="size-3.5 fill-background" />
     </div>
