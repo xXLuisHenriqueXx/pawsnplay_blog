@@ -13,9 +13,14 @@ const ArticleList = ({ items }: Props) => {
     <ul className="flex flex-1 flex-col gap-y-4">
       {items.map(({ id, title, text }, index) => (
         <Fragment key={id}>
-          <li className="flex flex-col gap-y-2">
-            <h3 className="text-lg font-bold">{title}</h3>
-            <p className="text-foreground-secondary indent-8">{text}</p>
+          <li
+            data-reveal
+            className="group/article flex flex-col gap-y-2 rounded-2xl p-3 -mx-3 transition-[background-color,transform] duration-250 ease-out hover:bg-foreground/4 hover:translate-x-1 motion-reduce:transition-none"
+          >
+            <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
+            <p className="text-foreground-secondary leading-relaxed indent-8">
+              {text}
+            </p>
           </li>
 
           {index !== items.length - 1 && (

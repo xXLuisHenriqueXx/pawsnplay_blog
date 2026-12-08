@@ -8,16 +8,21 @@ interface Props {
 
 const UserActions = ({ items }: Props) => {
   return (
-    <div className="flex flex-row items-center gap-x-2 w-full max-w-2xl">
+    <div className="flex flex-row items-center gap-x-3 w-full max-w-2xl z-1">
       {items.map(({ id, label, icon: Icon, variant, action }) => (
         <Button
           key={id}
-          className="flex-1"
+          data-hero-action
+          className="group/cta flex-1"
           variant={variant}
           onClick={action}
           aria-label={label}
         >
-          <Icon aria-hidden="true" /> {label}
+          <Icon
+            className="transition-transform duration-200 ease-out group-hover/cta:-rotate-12 group-hover/cta:scale-110 motion-reduce:transition-none"
+            aria-hidden="true"
+          />
+          <span>{label}</span>
         </Button>
       ))}
     </div>

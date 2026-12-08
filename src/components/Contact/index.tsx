@@ -1,3 +1,4 @@
+import { useRef } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -14,8 +15,17 @@ import {
   contactSchema,
   type ContactValues,
 } from "@/static/schema/contact.schema";
+import { useReveal } from "@/hooks/useReveal";
+import { MOTION } from "@/lib/motion";
 
 const Contact = () => {
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useReveal(sectionRef, {
+    selector: "[data-reveal]",
+    stagger: MOTION.stagger.standard,
+  });
+
   const form = useForm<ContactValues>({
     resolver: zodResolver(contactSchema),
     defaultValues: {
@@ -31,34 +41,42 @@ const Contact = () => {
   };
 
   return (
-    <Section
-      id="contact"
-      aria-label="Contact"
-      className="gap-y-16 xl:px-36 bg-foreground text-background"
-    >
-      <Header
-        className="text-background [&_svg]:fill-background"
-        title="Get in touch"
-      />
+    <div ref={sectionRef}>
+      <Section
+        id="contact"
+        aria-label="Contact"
+        className="gap-y-16 xl:px-36 bg-foreground text-background"
+      >
+        <Header
+          className="text-background [&_svg]:fill-background"
+          title="Get in touch"
+        />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <ul className="grid grid-cols-2 gap-8">
-          {CONTACTS.map((contact) => (
-            <li key={contact.id} className="flex flex-col gap-y-2">
-              <contact.icon className="size-6" aria-hidden="true" />
-              <div>
-                <h3 className="font-semibold">{contact.name}</h3>
-                <p className="text-sm text-background/75">
-                  {contact.description}
-                </p>
-              </div>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <ul className="grid grid-cols-2 gap-8">
+            {CONTACTS.map((contact) => (
+              <li
+                key={contact.id}
+                data-reveal
+                className="group/contact flex flex-col gap-y-2"
+              >
+                <contact.icon
+                  className="size-6 transition-transform duration-250 ease-out group-hover/contact:-translate-y-0.5 group-hover/contact:scale-110 motion-reduce:transition-none"
+                  aria-hidden="true"
+                />
+                <div>
+                  <h3 className="font-semibold">{contact.name}</h3>
+                  <p className="text-sm text-background/75">
+                    {contact.description}
+                  </p>
+                </div>
 
-              <p className="text-sm font-semibold">{contact.value}</p>
-            </li>
-          ))}
-        </ul>
+                <p className="text-sm font-semibold">{contact.value}</p>
+              </li>
+            ))}
+          </ul>
 
-        <Card className="p-8 text-foreground">
+          <Card data-reveal className="p-8 text-foreground">
           <form onSubmit={form.handleSubmit(onSubmit)}>
             <FieldGroup>
               <h3 className="text-3xl font-extrabold text-foreground">
@@ -169,9 +187,10 @@ const Contact = () => {
               </Button>
             </FieldGroup>
           </form>
-        </Card>
-      </div>
-    </Section>
+          </Card>
+        </div>
+      </Section>
+    </div>
   );
 };
 

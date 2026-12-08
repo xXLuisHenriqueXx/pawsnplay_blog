@@ -11,7 +11,10 @@ interface Props {
 
 const Filters = ({ items, active, setActive }: Props) => {
   return (
-    <ul className="flex flex-row items-center gap-x-1 w-full max-w-xl mx-auto">
+    <ul
+      data-reveal
+      className="flex flex-row items-center gap-x-1.5 w-full max-w-xl mx-auto"
+    >
       {items.map(({ id, label }) => (
         <li key={id} className="flex-1">
           <Button

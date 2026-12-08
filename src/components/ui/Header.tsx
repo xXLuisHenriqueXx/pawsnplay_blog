@@ -10,13 +10,17 @@ interface Props {
 const Header = ({ title, className }: Props) => {
   return (
     <div
+      data-reveal
       className={cn(
-        "flex flex-row items-center gap-x-2 h-12 text-foreground",
+        "group/header flex flex-row items-center gap-x-2.5 h-12 text-foreground",
         className,
       )}
     >
-      <PawPrint className="size-8 fill-foreground" />
-      <h2 className="text-xl font-medium">{title}</h2>
+      <PawPrint
+        className="size-7 fill-foreground transition-transform duration-300 ease-out group-hover/header:-rotate-12 group-hover/header:scale-110 motion-reduce:transition-none"
+        aria-hidden="true"
+      />
+      <h2 className="text-xl font-semibold tracking-tight">{title}</h2>
     </div>
   );
 };

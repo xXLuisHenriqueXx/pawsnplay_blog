@@ -33,6 +33,7 @@ const ServiceCard = ({ data, className }: Props) => {
   return (
     <li
       ref={cardRef}
+      data-reveal
       onClick={() => setIsOpen((prev) => !prev)}
       onMouseLeave={() => setIsOpen(false)}
       className={cn(
@@ -41,7 +42,7 @@ const ServiceCard = ({ data, className }: Props) => {
       )}
     >
       <img
-        className="absolute inset-0 h-full w-full object-cover -z-1"
+        className="absolute inset-0 h-full w-full object-cover -z-1 transition-transform duration-500 ease-out group-hover/card:scale-105 motion-reduce:transition-none"
         src={data.image}
         alt={data.name}
         width={800}
