@@ -32,10 +32,8 @@ const StatsGrid = ({ items }: Props) => {
       const mm = gsap.matchMedia();
 
       mm.add(
-        { reduceMotion: MOTION.media.reducedMotion },
-        (context) => {
-          if (context.conditions?.reduceMotion) return;
-
+        MOTION.media.noReducedMotion,
+        () => {
           valueNodes.forEach((node, idx) => {
             const target = Number(node.dataset.statValue ?? "0");
             const suffix = node.dataset.statSuffix ?? "";

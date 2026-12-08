@@ -30,6 +30,7 @@ const Hero = () => {
       mm.add(
         {
           isDesktop: MOTION.media.desktop,
+          isMobile: MOTION.media.mobile,
           reduceMotion: MOTION.media.reducedMotion,
         },
         (context) => {

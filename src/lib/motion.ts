@@ -31,6 +31,7 @@ export const MOTION = {
     mobile: "(max-width: 1023px)",
     finePointer: "(hover: hover) and (pointer: fine)",
     reducedMotion: "(prefers-reduced-motion: reduce)",
+    noReducedMotion: "(prefers-reduced-motion: no-preference)",
   },
 } as const;
 

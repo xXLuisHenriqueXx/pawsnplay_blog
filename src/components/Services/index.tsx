@@ -50,12 +50,8 @@ const Services = () => {
       const mm = gsap.matchMedia();
 
       mm.add(
-        {
-          reduceMotion: MOTION.media.reducedMotion,
-        },
-        (context) => {
-          if (context.conditions?.reduceMotion) return;
-
+        MOTION.media.noReducedMotion,
+        () => {
           images.forEach((img, idx) => {
             gsap.set(img, {
               opacity: idx === 0 ? 1 : 0,
@@ -69,7 +65,8 @@ const Services = () => {
               trigger: root,
               start: "top top",
               end: "bottom bottom",
-              scrub: 0.6,
+              scrub: 0.5,
+              invalidateOnRefresh: true,
               onUpdate: (self) => {
                 const clamped = Math.max(0.05, self.progress);
                 if (progressYRef.current) {
