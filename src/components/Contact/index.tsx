@@ -131,7 +131,7 @@ const Contact = () => {
             ) : (
             <form onSubmit={form.handleSubmit(onSubmit, onInvalid)}>
             <FieldGroup>
-              <h3 className="text-3xl font-extrabold text-foreground">
+              <h3 className="text-3xl font-semibold tracking-tight text-foreground">
                 Let's talk
               </h3>
 
@@ -147,7 +147,7 @@ const Contact = () => {
                       {...field}
                       id="name"
                       aria-invalid={fieldState.invalid}
-                      placeholder="Your name ..."
+                      placeholder="Full name"
                       autoComplete="name"
                     />
                     {fieldState.invalid && (
@@ -170,7 +170,7 @@ const Contact = () => {
                       id="email"
                       type="email"
                       aria-invalid={fieldState.invalid}
-                      placeholder="Your email ..."
+                      placeholder="you@example.com"
                       autoComplete="email"
                     />
                     {fieldState.invalid && (
@@ -195,7 +195,7 @@ const Contact = () => {
                       {...field}
                       id="subject"
                       aria-invalid={fieldState.invalid}
-                      placeholder="Subject ..."
+                      placeholder="Grooming, boarding, or adoption"
                       autoComplete="off"
                     />
                     {fieldState.invalid && (
@@ -220,7 +220,7 @@ const Contact = () => {
                       {...field}
                       id="message"
                       aria-invalid={fieldState.invalid}
-                      placeholder="Your message ..."
+                      placeholder="Tell us about your pet and how we can help"
                       autoComplete="off"
                     />
                     {fieldState.invalid && (

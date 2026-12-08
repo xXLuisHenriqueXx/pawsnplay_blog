@@ -162,7 +162,7 @@ const Services = () => {
 
             <div className="relative pl-5">
               <div
-                className="absolute top-1 bottom-1 left-0 w-[2px] rounded-full bg-border overflow-hidden"
+                className="absolute top-1 bottom-1 left-0 w-0.5 rounded-full bg-border overflow-hidden"
                 aria-hidden="true"
               >
                 <div
@@ -184,14 +184,21 @@ const Services = () => {
                           "w-full text-left rounded-2xl px-4 py-3 transition-[background-color,transform,opacity] duration-300 ease-out cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                           isActive
                             ? "bg-foreground text-background shadow-sm translate-x-1"
-                            : "text-foreground/70 hover:bg-foreground/5 hover:text-foreground",
+                            : "text-foreground-secondary hover:bg-foreground/5 hover:text-foreground",
                         )}
                       >
                         <div className="flex items-center justify-between">
                           <span className="text-lg font-semibold">
                             {item.name}
                           </span>
-                          <span className="text-xs tabular-nums opacity-60">
+                          <span
+                            className={cn(
+                              "text-xs tabular-nums",
+                              isActive
+                                ? "text-background/80"
+                                : "text-foreground/75",
+                            )}
+                          >
                             0{idx + 1}
                           </span>
                         </div>
@@ -212,11 +219,6 @@ const Services = () => {
                 variant="secondary"
                 className="group/svc px-6"
                 onClick={() => scrollToSection("contact")}
-                aria-label={
-                  isAdoption
-                    ? "Start a pet adoption inquiry"
-                    : `Book or learn more about ${activeItem.name}`
-                }
               >
                 {isAdoption && (
                   <LottieIcon
@@ -248,7 +250,7 @@ const Services = () => {
                 data-story-image
                 className={cn(
                   "absolute inset-0 h-full w-full will-change-transform",
-                  idx === 0 ? "opacity-100" : "opacity-0",
+                  idx === activeIndex ? "opacity-100" : "opacity-0",
                 )}
               >
                 <img
@@ -265,12 +267,9 @@ const Services = () => {
                   aria-hidden="true"
                 />
                 <div className="absolute bottom-6 left-6 right-6 flex items-end justify-between text-background">
-                  <div>
-                    <p className="text-xs font-medium text-background/75 tabular-nums">
-                      Service 0{idx + 1}
-                    </p>
-                    <h3 className="text-3xl font-bold">{item.name}</h3>
-                  </div>
+                  <h3 className="text-3xl font-semibold tracking-tight">
+                    {item.name}
+                  </h3>
                 </div>
               </div>
             ))}

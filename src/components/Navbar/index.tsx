@@ -81,8 +81,8 @@ const Navbar = () => {
   }, []);
 
   const surfaceClass = isPastHero
-    ? "bg-foreground/92 backdrop-blur-xl shadow-md border border-background/15"
-    : "bg-foreground/55 backdrop-blur-md border border-background/10";
+    ? "bg-foreground/95 backdrop-blur-xl shadow-md border border-background/15"
+    : "bg-foreground/78 backdrop-blur-md border border-background/10";
 
   return (
     <header

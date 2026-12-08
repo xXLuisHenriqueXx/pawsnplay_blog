@@ -54,7 +54,7 @@ const ServiceCard = ({ data, className }: Props) => {
         decoding="async"
       />
 
-      <h3 className="text-3xl font-bold">{data.name}</h3>
+      <h3 className="text-3xl font-semibold tracking-tight">{data.name}</h3>
 
       <div
         className={cn(
@@ -63,7 +63,7 @@ const ServiceCard = ({ data, className }: Props) => {
         )}
       >
         <div>
-          <p className="text-3xl font-bold">{data.name}</p>
+          <p className="text-3xl font-semibold tracking-tight">{data.name}</p>
           <p className="max-w-xl">{data.description}</p>
         </div>
 

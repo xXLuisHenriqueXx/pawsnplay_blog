@@ -139,6 +139,7 @@ const ProductCard = ({ data }: Props) => {
           </div>
 
           <Button
+            className="min-w-36"
             onClick={() => setAdded(true)}
             aria-label={`Add ${data.name} to cart`}
           >

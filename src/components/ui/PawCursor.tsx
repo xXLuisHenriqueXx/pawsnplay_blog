@@ -22,49 +22,41 @@ const PawCursor = () => {
       const xTo = gsap.quickTo(node, "x", { duration: 0.24, ease: "power3.out" });
       const yTo = gsap.quickTo(node, "y", { duration: 0.24, ease: "power3.out" });
 
-      let visible = false;
       let isInteractive = false;
 
       const onMove = (e: PointerEvent) => {
         if (prefersReducedMotion()) return;
-        xTo(e.clientX + 18);
-        yTo(e.clientY + 18);
+        xTo(e.clientX + 20);
+        yTo(e.clientY + 20);
 
         const target = e.target as HTMLElement | null;
         const isInput = Boolean(target?.closest("input, textarea, select"));
         const interactive = Boolean(
-          !isInput && target?.closest("a, button, [role='button'], [data-cursor='paw']"),
+          !isInput &&
+            target?.closest("a, button, [role='button'], [data-cursor='paw']"),
         );
-
-        if (isInput) {
-          if (visible) {
-            visible = false;
-            gsap.to(node, { opacity: 0, scale: 0.6, duration: 0.18, overwrite: "auto" });
-          }
-          return;
-        }
-
-        if (!visible) {
-          visible = true;
-          gsap.to(node, { opacity: 0.85, scale: 1, duration: 0.2, overwrite: "auto" });
-        }
 
         if (interactive !== isInteractive) {
           isInteractive = interactive;
           gsap.to(node, {
-            scale: interactive ? 1.25 : 0.9,
-            rotation: interactive ? -14 : 0,
-            opacity: interactive ? 1 : 0.65,
-            duration: 0.24,
-            ease: MOTION.ease.bouncy,
+            opacity: interactive ? 0.92 : 0,
+            scale: interactive ? 1 : 0.65,
+            rotation: interactive ? -12 : 0,
+            duration: 0.22,
+            ease: interactive ? MOTION.ease.bouncy : MOTION.ease.out,
             overwrite: "auto",
           });
         }
       };
 
       const onLeaveDoc = () => {
-        visible = false;
-        gsap.to(node, { opacity: 0, scale: 0.6, duration: 0.2, overwrite: "auto" });
+        isInteractive = false;
+        gsap.to(node, {
+          opacity: 0,
+          scale: 0.65,
+          duration: 0.18,
+          overwrite: "auto",
+        });
       };
 
       window.addEventListener("pointermove", onMove, { passive: true });

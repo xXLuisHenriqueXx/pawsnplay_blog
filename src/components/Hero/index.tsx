@@ -38,7 +38,11 @@ const Hero = () => {
             reduceMotion: false,
           };
 
-          if (!conditions.reduceMotion && window.scrollY < 120) {
+          if (
+            !conditions.reduceMotion &&
+            window.scrollY < 120 &&
+            performance.now() < 900
+          ) {
             const tl = gsap.timeline({
               defaults: { ease: MOTION.ease.out },
             });
@@ -46,8 +50,12 @@ const Hero = () => {
             if (bgRef.current) {
               tl.fromTo(
                 bgRef.current,
-                { scale: 1.07 },
-                { scale: 1.0, duration: MOTION.duration.slow, clearProps: "transform" },
+                { scale: 1.05 },
+                {
+                  scale: 1.0,
+                  duration: MOTION.duration.editorial,
+                  clearProps: "transform",
+                },
                 0,
               );
             }
@@ -55,44 +63,42 @@ const Hero = () => {
             tl.from(
               "[data-hero-title]",
               {
-                y: 16,
-                duration: 0.6,
+                y: 14,
+                duration: 0.5,
                 clearProps: "transform",
               },
-              0.05,
+              0.04,
             )
               .from(
                 "[data-hero-desc]",
                 {
-                  y: 14,
-                  opacity: 0.2,
-                  duration: 0.55,
-                  clearProps: "transform,opacity",
+                  y: 12,
+                  duration: 0.45,
+                  clearProps: "transform",
                 },
-                "-=0.4",
+                "-=0.34",
               )
               .from(
                 "[data-hero-action]",
                 {
-                  y: 14,
+                  y: 12,
                   scale: 0.97,
-                  opacity: 0.2,
-                  stagger: 0.08,
-                  duration: 0.48,
+                  stagger: 0.07,
+                  duration: 0.42,
                   ease: MOTION.ease.bouncy,
-                  clearProps: "transform,opacity",
+                  clearProps: "transform",
                 },
-                "-=0.32",
+                "-=0.28",
               )
               .from(
                 "[data-hero-cue]",
                 {
                   y: 8,
                   opacity: 0,
-                  duration: 0.45,
+                  duration: 0.4,
                   clearProps: "transform,opacity",
                 },
-                "-=0.2",
+                "-=0.18",
               );
           }
 
@@ -150,7 +156,7 @@ const Hero = () => {
         <article className="flex flex-col gap-y-3 w-full max-w-2xl text-background text-center z-1">
           <h1
             data-hero-title
-            className="text-4xl lg:text-5xl font-bold tracking-tight"
+            className="text-4xl lg:text-5xl font-semibold tracking-tight"
           >
             {title}
           </h1>

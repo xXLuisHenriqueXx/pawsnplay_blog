@@ -37,7 +37,7 @@ const ScrollProgress = () => {
 
   return (
     <div
-      className="pointer-events-none fixed top-0 left-0 right-0 z-100 h-[3px] bg-transparent"
+      className="pointer-events-none fixed top-0 left-0 right-0 z-100 h-0.5 bg-transparent"
       aria-hidden="true"
     >
       <div
