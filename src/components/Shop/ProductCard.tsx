@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Heart, Minus, Plus, ShoppingCart } from "lucide-react";
+import { Check, Heart, Minus, Plus, ShoppingCart } from "lucide-react";
 
 import Button from "../ui/Button";
 
@@ -13,8 +13,10 @@ interface Props {
 }
 
 const ProductCard = ({ data }: Props) => {
-  const [count, setCount] = useState<number>(0);
+  const [count, setCount] = useState<number>(1);
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [wishlisted, setWishlisted] = useState<boolean>(false);
+  const [added, setAdded] = useState<boolean>(false);
   const cardRef = useRef<HTMLLIElement>(null);
 
   useEffect(() => {
@@ -32,15 +34,22 @@ const ProductCard = ({ data }: Props) => {
     };
   }, [isOpen]);
 
+  useEffect(() => {
+    if (!added) return;
+    const timer = window.setTimeout(() => setAdded(false), 1600);
+    return () => window.clearTimeout(timer);
+  }, [added]);
+
   return (
     <li
       ref={cardRef}
+      data-cursor="paw"
       onClick={() => setIsOpen((prev) => !prev)}
       onMouseLeave={() => setIsOpen(false)}
-      className="group/card relative h-120 w-full max-w-sm shrink-0 cursor-pointer overflow-hidden rounded-4xl p-4 text-background"
+      className="group/card relative h-120 w-full max-w-sm shrink-0 cursor-pointer overflow-hidden rounded-4xl p-4 text-background transition-[transform,box-shadow] duration-300 ease-out hover:-translate-y-1.5 hover:shadow-xl motion-reduce:transition-none motion-reduce:transform-none"
     >
       <img
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover/card:scale-105 motion-reduce:transition-none"
         src={data.image}
         alt={data.name}
         width={384}
@@ -51,29 +60,40 @@ const ProductCard = ({ data }: Props) => {
 
       <div
         className={cn(
-          "pointer-events-none absolute inset-0 flex h-full w-full flex-col items-center justify-between bg-foreground/50 p-4 opacity-0 backdrop-blur-xl transition-opacity duration-300 group-hover/card:pointer-events-auto group-hover/card:opacity-100",
+          "pointer-events-none absolute inset-0 flex h-full w-full flex-col items-center justify-between bg-foreground/60 p-5 opacity-0 backdrop-blur-lg transition-opacity duration-300 group-hover/card:pointer-events-auto group-hover/card:opacity-100 motion-reduce:transition-none",
           isOpen && "pointer-events-auto opacity-100",
         )}
       >
         <div className="flex flex-row items-center justify-between w-full">
-          <p className="text-2xl font-medium">₦ {formatPrice(data.price)}</p>
+          <p className="text-2xl font-medium tabular-nums">
+            ₦ {formatPrice(data.price)}
+          </p>
 
           <Button
-            onClick={(e) => e.stopPropagation()}
-            aria-label={`Add ${data.name} to wishlist`}
+            size="icon"
+            onClick={(e) => {
+              e.stopPropagation();
+              setWishlisted((prev) => !prev);
+            }}
+            aria-pressed={wishlisted}
+            aria-label={
+              wishlisted
+                ? `Remove ${data.name} from wishlist`
+                : `Add ${data.name} to wishlist`
+            }
           >
             <Heart
               className={cn(
-                "transition-colors group-hover/card:fill-background",
-                isOpen && "fill-background",
+                "transition-[transform,color,fill] duration-250 ease-[cubic-bezier(0.22,1.4,0.36,1)] motion-reduce:transition-none",
+                wishlisted && "scale-115 fill-error text-error",
               )}
             />
           </Button>
         </div>
 
-        <div className="flex flex-col items-center text-center">
-          <h3 className="text-3xl font-bold">{data.name}</h3>
-          <p>{data.description}</p>
+        <div className="flex flex-col items-center gap-1 text-center">
+          <h3 className="text-2xl font-semibold tracking-tight">{data.name}</h3>
+          <p className="text-sm text-background/85">{data.description}</p>
         </div>
 
         <div
@@ -83,15 +103,15 @@ const ProductCard = ({ data }: Props) => {
           <div className="flex flex-row items-center">
             <Button
               className="rounded-r-none"
-              onClick={() => setCount(Math.max(0, count - 1))}
-              disabled={count === 0}
+              onClick={() => setCount(Math.max(1, count - 1))}
+              disabled={count <= 1}
               aria-label={`Decrease quantity of ${data.name}`}
             >
               <Minus />
             </Button>
 
             <div
-              className="flex items-center h-12 px-4 bg-background text-primary"
+              className="flex items-center h-12 px-4 bg-background text-primary tabular-nums font-medium"
               aria-label={`Current quantity: ${count}`}
             >
               {formatNumber(count)}
@@ -106,8 +126,12 @@ const ProductCard = ({ data }: Props) => {
             </Button>
           </div>
 
-          <Button aria-label={`Add ${data.name} to cart`}>
-            <ShoppingCart /> Add to cart
+          <Button
+            onClick={() => setAdded(true)}
+            aria-label={`Add ${data.name} to cart`}
+          >
+            {added ? <Check /> : <ShoppingCart />}
+            <span>{added ? "Added" : "Add to cart"}</span>
           </Button>
         </div>
       </div>

@@ -4,6 +4,7 @@ import { BadgeInfo } from "lucide-react";
 import Button from "../ui/Button";
 
 import type { ServicesContentItem } from "@/static/data/ServicesContent";
+import { useCardTilt } from "@/hooks/useCardTilt";
 import { cn } from "@/lib/utils";
 
 interface Props {
@@ -14,6 +15,7 @@ interface Props {
 const ServiceCard = ({ data, className }: Props) => {
   const [isOpen, setIsOpen] = useState<boolean>(false);
   const cardRef = useRef<HTMLLIElement>(null);
+  useCardTilt(cardRef, 2.5);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -34,10 +36,11 @@ const ServiceCard = ({ data, className }: Props) => {
     <li
       ref={cardRef}
       data-reveal
+      data-cursor="paw"
       onClick={() => setIsOpen((prev) => !prev)}
       onMouseLeave={() => setIsOpen(false)}
       className={cn(
-        "group/card relative flex flex-col items-center justify-center w-full h-full min-h-80 aspect-square shrink-0 cursor-pointer overflow-hidden rounded-4xl p-4 text-background text-center",
+        "group/card relative flex flex-col items-center justify-center w-full h-full min-h-80 aspect-square shrink-0 cursor-pointer overflow-hidden rounded-4xl p-4 text-background text-center transition-[transform,box-shadow] duration-300 ease-out hover:shadow-xl motion-reduce:transition-none",
         className,
       )}
     >

@@ -1,14 +1,20 @@
+import { memo, useRef } from "react";
 import type { TeamContentMember } from "@/static/data/TeamContent";
-import { memo } from "react";
+import { useCardTilt } from "@/hooks/useCardTilt";
 
 interface Props {
   data: TeamContentMember;
 }
 
 const MemberCard = ({ data }: Props) => {
+  const cardRef = useRef<HTMLLIElement>(null);
+  useCardTilt(cardRef, 2.5);
+
   return (
     <li
+      ref={cardRef}
       data-reveal
+      data-cursor="paw"
       className="group/member relative flex shrink-0 flex-col w-full overflow-hidden rounded-3xl transition-transform duration-300 ease-out hover:-translate-y-1 motion-reduce:transition-none"
     >
       <div className="w-full aspect-square overflow-hidden rounded-3xl bg-foreground/5">

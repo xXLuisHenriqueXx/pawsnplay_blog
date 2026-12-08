@@ -2,6 +2,7 @@ import { useRef } from "react";
 
 import Header from "../ui/Header";
 import Section from "../ui/Section";
+import StatsGrid from "./StatsGrid";
 
 import { ABOUT_CONTENT } from "@/static/data/AboutContent";
 import { useReveal } from "@/hooks/useReveal";
@@ -9,7 +10,7 @@ import { useParallax } from "@/hooks/useParallax";
 import { MOTION } from "@/lib/motion";
 
 const About = () => {
-  const { title, paragraphs, image } = ABOUT_CONTENT;
+  const { title, paragraphs, stats, image } = ABOUT_CONTENT;
   const sectionRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
 
@@ -53,6 +54,7 @@ const About = () => {
             />
           </div>
         </div>
+        <StatsGrid items={stats} />
       </Section>
     </div>
   );

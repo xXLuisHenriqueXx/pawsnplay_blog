@@ -1,4 +1,5 @@
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { CheckCircle2 } from "lucide-react";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -17,9 +18,12 @@ import {
 } from "@/static/schema/contact.schema";
 import { useReveal } from "@/hooks/useReveal";
 import { MOTION } from "@/lib/motion";
+import { cn } from "@/lib/utils";
 
 const Contact = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
+  const [submitted, setSubmitted] = useState(false);
+  const [shaking, setShaking] = useState(false);
 
   useReveal(sectionRef, {
     selector: "[data-reveal]",
@@ -36,8 +40,16 @@ const Contact = () => {
     },
   });
 
-  const onSubmit = (data: ContactValues) => {
-    console.log(data);
+  const onSubmit = () => {
+    setSubmitted(true);
+    form.reset();
+  };
+
+  const onInvalid = () => {
+    setShaking(false);
+    window.requestAnimationFrame(() => {
+      setShaking(true);
+    });
   };
 
   return (
@@ -76,8 +88,40 @@ const Contact = () => {
             ))}
           </ul>
 
-          <Card data-reveal className="p-8 text-foreground">
-          <form onSubmit={form.handleSubmit(onSubmit)}>
+          <Card
+            data-reveal
+            onAnimationEnd={() => setShaking(false)}
+            className={cn("p-8 text-foreground", shaking && "animate-form-shake")}
+          >
+            {submitted ? (
+              <div
+                role="status"
+                aria-live="polite"
+                className="flex flex-col items-center justify-center gap-4 py-12 text-center"
+              >
+                <div className="flex size-14 items-center justify-center rounded-full bg-foreground text-background">
+                  <CheckCircle2 className="size-7" aria-hidden="true" />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <h3 className="text-2xl font-semibold text-foreground">
+                    Message received
+                  </h3>
+                  <p className="max-w-sm text-sm text-foreground-secondary">
+                    Thank you for reaching out. Our care team will reply within
+                    one business day.
+                  </p>
+                </div>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="mt-2 px-6"
+                  onClick={() => setSubmitted(false)}
+                >
+                  Send another message
+                </Button>
+              </div>
+            ) : (
+            <form onSubmit={form.handleSubmit(onSubmit, onInvalid)}>
             <FieldGroup>
               <h3 className="text-3xl font-extrabold text-foreground">
                 Let's talk
@@ -187,6 +231,7 @@ const Contact = () => {
               </Button>
             </FieldGroup>
           </form>
+            )}
           </Card>
         </div>
       </Section>

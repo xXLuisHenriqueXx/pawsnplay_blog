@@ -10,6 +10,7 @@ import { SERVICES_CONTENT } from "@/static/data/ServicesContent";
 import { loadGsap, scheduleScrollTriggerRefresh, scrollToSection } from "@/lib/gsap";
 import { MOTION } from "@/lib/motion";
 import { useReveal } from "@/hooks/useReveal";
+import { useMagnetic } from "@/hooks/useMagnetic";
 import { cn } from "@/lib/utils";
 
 const Services = () => {
@@ -17,8 +18,11 @@ const Services = () => {
   const sectionRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
+  const ctaRef = useRef<HTMLDivElement>(null);
   const scrollTriggerRef = useRef<{ start: number; end: number } | null>(null);
   const [activeIndex, setActiveIndex] = useState<number>(0);
+
+  useMagnetic(ctaRef, 0.2, 8);
 
   useReveal(sectionRef, {
     selector: "[data-reveal]",
@@ -201,7 +205,7 @@ const Services = () => {
               </ol>
             </div>
 
-            <div className="flex items-center gap-3 pt-1">
+            <div ref={ctaRef} className="flex items-center gap-3 pt-1 w-fit will-change-transform">
               <Button
                 variant="secondary"
                 className="group/svc px-6"
