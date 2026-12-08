@@ -1,3 +1,5 @@
+import { scrollToSection } from "@/lib/gsap";
+
 export interface NavbarLink {
   id: string;
   text: string;
@@ -8,33 +10,26 @@ export const NAVBAR_LINKS: NavbarLink[] = [
   {
     id: "shop",
     text: "Shop",
-    action: () =>
-      document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" }),
+    action: () => scrollToSection("shop"),
   },
   {
     id: "services",
     text: "Services",
-    action: () =>
-      document
-        .getElementById("services")
-        ?.scrollIntoView({ behavior: "smooth" }),
+    action: () => scrollToSection("services"),
   },
   {
     id: "about",
     text: "About Us",
-    action: () =>
-      document.getElementById("about")?.scrollIntoView({ behavior: "smooth" }),
+    action: () => scrollToSection("about"),
   },
   {
     id: "blog",
     text: "Blog",
-    action: () =>
-      document.getElementById("blog")?.scrollIntoView({ behavior: "smooth" }),
+    action: () => scrollToSection("blog"),
   },
   {
     id: "team",
     text: "Our Team",
-    action: () =>
-      document.getElementById("team")?.scrollIntoView({ behavior: "smooth" }),
+    action: () => scrollToSection("team"),
   },
 ];

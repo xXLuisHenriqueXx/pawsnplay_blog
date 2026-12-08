@@ -177,7 +177,7 @@ export const SHOP_CONTENT: ShopContent = {
       description: "Balanced diet for kitten cats.",
       price: 15,
       image: KittenCatFood,
-      categories: "bird",
+      categories: "cat",
     },
     {
       id: "product-15",

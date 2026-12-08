@@ -1,6 +1,8 @@
 import { lazy, Suspense } from "react";
 import Hero from "./components/Hero";
 import Navbar from "./components/Navbar";
+import ScrollProgress from "./components/ui/ScrollProgress";
+import { useSmoothScroll } from "./hooks/useSmoothScroll";
 
 const Shop = lazy(() => import("./components/Shop"));
 const Services = lazy(() => import("./components/Services"));
@@ -10,8 +12,11 @@ const Team = lazy(() => import("./components/Team"));
 const Contact = lazy(() => import("./components/Contact"));
 
 function App() {
+  useSmoothScroll();
+
   return (
     <>
+      <ScrollProgress />
       <Navbar />
       <main>
         <Hero />

@@ -1,6 +1,7 @@
 import { BadgeInfo, PawPrint, type LucideIcon } from "lucide-react";
 
 import type { ButtonVariants } from "@/components/ui/Button";
+import { scrollToSection } from "@/lib/gsap";
 
 export interface HeroContentButton {
   id: string;
@@ -25,16 +26,14 @@ export const HERO_CONTENT: HeroContent = {
       label: "Shop Now",
       icon: PawPrint,
       variant: "default",
-      action: () =>
-        document.getElementById("shop")?.scrollIntoView({ behavior: "smooth" }),
+      action: () => scrollToSection("shop"),
     },
     {
       id: "learn-more",
       label: "Learn More",
       icon: BadgeInfo,
       variant: "outline",
-      action: () =>
-        document.getElementById("blog")?.scrollIntoView({ behavior: "smooth" }),
+      action: () => scrollToSection("blog"),
     },
   ],
 };
